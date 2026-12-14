@@ -1,7 +1,10 @@
 
 // HTML elementų suradimas
 
-let forma = document.getElementById("kontaktuForma");
+
+if (document.getElementById("kontaktuForma")) {
+
+    let forma = document.getElementById("kontaktuForma");
 let mygtukas = document.getElementById("siusti");
 
 
@@ -85,3 +88,261 @@ forma.addEventListener("submit", function(event) {
         vidurkis.toFixed(2);
 
 });
+
+}
+
+
+// ========================================
+// 12 LAB. KOMPETENCIJŲ PAŽANGOS MODULIS
+// ========================================
+
+if (document.getElementById("kompetencijos")) {
+
+    // Įgūdžių masyvas, sudarytas iš objektų
+
+    let igudziai = [
+        {pavadinimas: "Python", busena: "Atlikta", xp: 60},
+        {pavadinimas: "MATLAB", busena: "Atlikta", xp: 40},
+        {pavadinimas: "SQL", busena: "Mokomasi", xp: 50},
+        {pavadinimas: "PyTorch", busena: "Mokomasi", xp: 70},
+        {pavadinimas: "Scikit-learn", busena: "Mokomasi", xp: 45},
+        {pavadinimas: "TensorFlow / Keras", busena: "Planuojama", xp: 60},
+        {pavadinimas: "DI agentų kūrimas", busena: "Planuojama", xp: 75}
+    ];
+
+
+    // ========================================
+    // 1 FUNKCIJA: ĮGŪDŽIŲ KORTELIŲ ATVAIZDAVIMAS
+    // ========================================
+
+    function rodytiIgudzius() {
+
+        // Išvalomi visi trys stulpeliai
+
+        document.getElementById("planuojama").innerHTML = "";
+        document.getElementById("mokomasi").innerHTML = "";
+        document.getElementById("atlikta").innerHTML = "";
+
+
+        // Pereinama per visus masyvo įgūdžius
+
+        for (let i = 0; i < igudziai.length; i++) {
+
+            let igudis = igudziai[i];
+
+            // Dinamiškai sukuriama kortelė
+
+            let kortele = document.createElement("div");
+
+            kortele.className = "igudzio-kortele";
+
+            kortele.innerHTML = `
+                <h4>${igudis.pavadinimas}</h4>
+                <p>${igudis.xp} XP</p>
+
+                <select aria-label="Įgūdžio būsena">
+                    <option value="Planuojama">Planuojama</option>
+                    <option value="Mokomasi">Mokomasi</option>
+                    <option value="Atlikta">Atlikta</option>
+                </select>
+            `;
+
+
+            // Nustatoma dabartinė įgūdžio būsena
+
+            let pasirinkimas = kortele.querySelector("select");
+
+            pasirinkimas.value = igudis.busena;
+
+
+            // Stebimas būsenos pakeitimas
+
+            pasirinkimas.addEventListener("change", function () {
+
+                igudziai[i].busena = pasirinkimas.value;
+
+                rodytiIgudzius();
+                atnaujintiProgresa();
+
+            });
+
+
+            // Kortelė įdedama į tinkamą kategoriją
+
+            if (igudis.busena === "Planuojama") {
+
+                document.getElementById("planuojama").appendChild(kortele);
+
+            } else if (igudis.busena === "Mokomasi") {
+
+                document.getElementById("mokomasi").appendChild(kortele);
+
+            } else {
+
+                document.getElementById("atlikta").appendChild(kortele);
+
+            }
+
+        }
+
+    }
+
+
+    // ========================================
+    // 2 FUNKCIJA: XP IR PROGRESO SKAIČIAVIMAS
+    // ========================================
+
+    function atnaujintiProgresa() {
+
+        let bendrasXP = 0;
+        let atlikta = 0;
+
+
+        // Skaičiuojami tik atlikti įgūdžiai
+
+        for (let i = 0; i < igudziai.length; i++) {
+
+            if (igudziai[i].busena === "Atlikta") {
+
+                bendrasXP = bendrasXP + igudziai[i].xp;
+
+                atlikta++;
+
+            }
+
+        }
+
+
+        // Lygio, rango ir progreso nustatymas
+
+        let lygis;
+        let rangas;
+        let progresas;
+        let kitasLygis;
+
+
+        if (bendrasXP < 50) {
+
+            lygis = 1;
+            rangas = "Pradedantysis";
+            progresas = bendrasXP / 50 * 100;
+            kitasLygis = 50;
+
+        } else if (bendrasXP < 150) {
+
+            lygis = 2;
+            rangas = "Praktikantas";
+            progresas = (bendrasXP - 50) / 100 * 100;
+            kitasLygis = 150;
+
+        } else if (bendrasXP < 300) {
+
+            lygis = 3;
+            rangas = "Specialistas";
+            progresas = (bendrasXP - 150) / 150 * 100;
+            kitasLygis = 300;
+
+        } else {
+
+            lygis = 4;
+            rangas = "Profesionalas";
+            progresas = 100;
+
+        }
+
+
+        // XP, lygio ir rango atvaizdavimas
+
+        document.getElementById("xp").textContent = bendrasXP;
+
+        document.getElementById("lygis").textContent = lygis;
+
+        document.getElementById("rangas").textContent = rangas;
+
+
+        // Progreso juostos atnaujinimas
+
+        document.getElementById("xp-uzpildymas").style.width =
+            progresas + "%";
+
+        document.getElementById("xp-progresas").setAttribute(
+            "aria-valuenow", Math.round(progresas)
+        );
+
+
+        // Progreso tekstas
+
+        if (lygis === 4) {
+
+            document.getElementById("progreso-tekstas").textContent =
+                "Pasiektas maksimalus lygis – 100%";
+
+        } else {
+
+            document.getElementById("progreso-tekstas").textContent =
+                "Iki kito lygio: " + (kitasLygis - bendrasXP) +
+                " XP | Progresas: " + Math.round(progresas) + "%";
+
+        }
+
+
+        // Įgūdžių statistikos atnaujinimas
+
+        let procentai = atlikta / igudziai.length * 100;
+
+        document.getElementById("visi-igudziai").textContent =
+            igudziai.length;
+
+        document.getElementById("atlikti-igudziai").textContent =
+            atlikta;
+
+        document.getElementById("atlikta-procentais").textContent =
+            Math.round(procentai) + "%";
+
+
+        // Atnaujinama vartotojo ikonėlė
+
+        atnaujintiAvatara(lygis);
+
+    }
+
+
+    // ========================================
+    // 3 FUNKCIJA: PERSONAŽO ATNAUJINIMAS
+    // ========================================
+
+    function atnaujintiAvatara(lygis) {
+
+        let avataras = document.getElementById("avataras");
+
+        if (lygis === 1) {
+
+            avataras.src = "assets/img/level1.svg";
+
+        } else if (lygis === 2) {
+
+            avataras.src = "assets/img/level2.svg";
+
+        } else if (lygis === 3) {
+
+            avataras.src = "assets/img/level3.svg";
+
+        } else {
+
+            avataras.src = "assets/img/level4.svg";
+
+        }
+
+        avataras.alt = "Vartotojo personažas – " + lygis + " lygis";
+
+    }
+
+
+    // ========================================
+    // PRADINIS FUNKCIJŲ PALEIDIMAS
+    // ========================================
+
+    rodytiIgudzius();
+    atnaujintiProgresa();
+
+}

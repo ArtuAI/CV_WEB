@@ -120,6 +120,93 @@
 
     </section><!-- /Hero Section -->
 
+<section id="kompetencijos" class="section">
+
+    <div class="container section-title">
+        <h2>Kompetencijų pažanga</h2>
+        <p>AI inžinerijos įgūdžių tobulinimas ir pažangos stebėjimas.</p>
+    </div>
+
+    <div class="container">
+
+        <!-- Vartotojo lygis ir rangas -->
+
+        <div class="zaidejo-info">
+
+            <img id="avataras"
+                 src="assets/img/level1.svg"
+                 alt="Vartotojo personažas">
+
+            <h3 id="rangas">Pradedantysis</h3>
+
+            <p>Lygis: <span id="lygis">1</span></p>
+
+            <h2><span id="xp">0</span> XP</h2>
+
+            <p id="progreso-tekstas"></p>
+
+            <!-- XP progreso juosta -->
+
+            <div class="xp-juosta"
+                 id="xp-progresas"
+                 role="progressbar"
+                 aria-label="Lygio pažanga"
+                 aria-valuemin="0"
+                 aria-valuemax="100"
+                 aria-valuenow="0">
+
+                <div id="xp-uzpildymas"></div>
+
+            </div>
+
+        </div>
+
+        <!-- Įgūdžių statistika -->
+
+        <div class="igudziu-statistika">
+
+            <div>
+                <h3 id="visi-igudziai">0</h3>
+                <p>Visi įgūdžiai</p>
+            </div>
+
+            <div>
+                <h3 id="atlikti-igudziai">0</h3>
+                <p>Atlikti įgūdžiai</p>
+            </div>
+
+            <div>
+                <h3 id="atlikta-procentais">0%</h3>
+                <p>Atlikta procentais</p>
+            </div>
+
+        </div>
+
+        <!-- Kanban lenta -->
+
+        <div class="kanban-lenta">
+
+            <div class="kanban-stulpelis">
+                <h3>Planuojama</h3>
+                <div id="planuojama"></div>
+            </div>
+
+            <div class="kanban-stulpelis">
+                <h3>Mokomasi</h3>
+                <div id="mokomasi"></div>
+            </div>
+
+            <div class="kanban-stulpelis">
+                <h3>Atlikta</h3>
+                <div id="atlikta"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
   </main>
 
   <footer id="footer" class="footer">
@@ -165,7 +252,7 @@
 
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
-
+<script src="assets/js/custom.js"></script>
 </body>
 
 </html>
