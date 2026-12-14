@@ -306,3 +306,124 @@ a:not(.btn):active {
 
     transition: width 0.8s ease;
 }
+
+
+/* NUMERUOTAS SĄRAŠAS */
+
+.etapai {
+    list-style: none;
+    counter-reset: etapas;
+    padding-left: 0;
+}
+
+.etapai > li {
+    counter-increment: etapas;
+    position: relative;
+    padding-left: 50px;
+    margin-bottom: 20px;
+}
+
+/* Numerių išvaizda */
+.etapai > li::before {
+    content: counter(etapas);
+    position: absolute;
+    left: 0;
+    top: 0;
+
+    background-color: #0284c7;
+    color: white;
+    border-radius: 50%;
+
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+    text-align: center;
+    font-weight: bold;
+}
+
+
+/* NENUMERUOTAS SĄRAŠAS */
+
+.technologijos {
+    list-style: none;
+    padding-left: 0;
+}
+
+.technologijos > li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 15px;
+}
+
+/* Nauji žymekliai */
+.technologijos > li::before {
+    content: "➤";
+    position: absolute;
+    left: 0;
+    color: #38bdf8;
+}
+
+
+/* ĮDĖTINIS SĄRAŠAS */
+
+.vidinis-sarasas {
+    list-style: none;
+    padding-left: 15px;
+    margin-top: 15px;
+}
+
+.vidinis-sarasas > li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* Kitokie vidinio sąrašo žymekliai */
+.vidinis-sarasas > li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: #7dd3fc;
+}
+
+
+
+/* LENTELĖS STILIUS */
+
+.paslaugu-lentele {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid #334155;
+}
+
+/* Vienodi tarpai ir lygiavimas */
+.paslaugu-lentele th,
+.paslaugu-lentele td {
+    padding: 15px;
+    text-align: center;
+    border: 1px solid #334155;
+}
+
+/* Antraštinė eilutė */
+.paslaugu-lentele thead {
+    background-color: #0369a1;
+    color: white;
+}
+
+/* Zebra stilius */
+.paslaugu-lentele tbody tr:nth-child(odd) {
+    background-color: #afb2b6;
+}
+
+.paslaugu-lentele tbody tr:nth-child(even) {
+    background-color: #29161d;
+}
+
+/* Užvedus pelę ant eilutės */
+.paslaugu-lentele tbody tr:hover {
+    background-color: #501199;
+    transition: 0.3s;
+}
