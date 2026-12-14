@@ -427,6 +427,9 @@ a:not(.btn):active {
     background-color: #501199;
     transition: 0.3s;
 }
+
+====================================
+   1. ANIMACIJOS IR EFEKTAI 
 /* 1.1. Socialinių tinklų ikonėlių animacija */
 
 .social-links a i {
@@ -552,6 +555,137 @@ a:not(.btn):active {
     }
 
 }
+
+
+/* Animuotas paslaugų skilties fonas */
+
+#services {
+    background: linear-gradient(
+        135deg,
+        #101820,
+        #173e60,
+        #30204d,
+        #101820
+    );
+
+    background-size: 400% 400%;
+    animation: gradientoJudejimas 8s ease infinite;
+}
+
+@keyframes gradientoJudejimas {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+
+/* Animuotos figūros skiltyje "Apie" */
+
+#about {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* 1 figūra – apskritimas */
+
+#about::before {
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    border: 3px solid #38bdf8;
+    border-radius: 50%;
+
+    top: 20%;
+    left: 3%;
+
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+
+    animation: apskritimoJudejimas 5s ease-in-out infinite;
+}
+
+
+/* Apskritimo judėjimas ir didėjimas */
+
+@keyframes apskritimoJudejimas {
+
+    0% {
+        transform: translateY(0) scale(1);
+    }
+
+    50% {
+        transform: translateY(-30px) scale(1.2);
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* 2 figūra – trikampis */
+
+#about::after {
+    content: "";
+    position: absolute;
+
+    width: 100px;
+    height: 100px;
+
+    background-color: #578fbd;
+
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+
+    bottom: 10%;
+    right: 3%;
+
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+
+    animation: trikampioSukimasis 9s linear infinite;
+}
+
+
+/* Trikampio sukimosi animacija */
+
+@keyframes trikampioSukimasis {
+
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #services,
+    #about::before,
+    #about::after {
+        animation: none;
+    }
+
+}
+
+==============
 
 /* Kontaktų forma */
 
