@@ -427,3 +427,217 @@ a:not(.btn):active {
     background-color: #501199;
     transition: 0.3s;
 }
+/* 1.1. Socialinių tinklų ikonėlių animacija */
+
+.social-links a i {
+    display: inline-block;
+    animation: ikonuJudejimas 3s infinite;
+}
+
+@keyframes ikonuJudejimas {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    30% {
+        transform: translateY(-9px) scale(1.15);
+        opacity: 0.7;
+    }
+
+    60% {
+        transform: translateY(4px) scale(0.9);
+        opacity: 0.85;
+    }
+
+    100% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+/* 1.2. Paslaugų ikonėlių animacija */
+
+.service-icon i {
+    display: inline-block;
+    animation: ikonuPulsavimas 2.5s infinite;
+}
+
+@keyframes ikonuPulsavimas {
+    0% {
+        transform: scale(1);
+        color: #38bdf8;
+    }
+
+    50% {
+        transform: scale(1.2);
+        color: white;
+    }
+
+    100% {
+        transform: scale(1);
+        color: #38bdf8;
+    }
+}
+/* 2. Krovimo indikatorius */
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+
+    border: 5px solid #334155;
+    border-top: 5px solid #38bdf8;
+    border-radius: 50%;
+
+    margin: 20px auto;
+
+    animation: krovimas 1s linear infinite;
+}
+
+@keyframes krovimas {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+/* 3. Dekoratyviniai antraščių pseudo-elementai */
+
+.section-title h2::before,
+.section-title h2::after {
+    content: "";
+    display: inline-block;
+
+    position: static;
+
+    width: 35px;
+    height: 3px;
+
+    background-color: #38bdf8;
+    border-radius: 3px;
+
+    margin: 0 12px;
+    vertical-align: middle;
+
+    animation: linijuAnimacija 2s infinite;
+}
+
+@keyframes linijuAnimacija {
+    0% {
+        transform: scaleX(0.5);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scaleX(0.5);
+        opacity: 0.4;
+    }
+}
+/* 4. Sumažinto judėjimo palaikymas */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .social-links a i,
+    .service-icon i,
+    .loading-spinner,
+    .section-title h2::before,
+    .section-title h2::after {
+        animation: none;
+    }
+
+}
+
+/* Kontaktų forma */
+
+.kontaktu-forma {
+    max-width: 700px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #1b2635;
+    border: 1px solid #38bdf8;
+    border-radius: 15px;
+}
+
+/* Laukų pavadinimai */
+
+.kontaktu-forma label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+/* Duomenų įvedimo laukai */
+
+.kontaktu-forma input {
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: #111827;
+    color: white;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* Pasirinktas įvedimo laukas */
+
+.kontaktu-forma input:focus {
+    border-color: #38bdf8;
+    outline: 1px solid #38bdf8;
+}
+
+/* Vertinimo klausimų antraštė */
+
+.kontaktu-forma h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* Siuntimo mygtukas */
+
+#siusti {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    background-color: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Neaktyvus mygtukas */
+
+#siusti:disabled {
+    background-color: #475569;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* Rezultatų atvaizdavimas */
+
+#rezultatai {
+    max-width: 700px;
+    margin: 20px auto;
+    color: white;
+    font-size: 18px;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+/* Apskaičiuotas vidurkis */
+
+#vidurkis {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    color: #38bdf8;
+}
