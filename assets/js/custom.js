@@ -110,7 +110,13 @@ if (document.getElementById("kompetencijos")) {
         {pavadinimas: "DI agentų kūrimas", busena: "Planuojama", xp: 75}
     ];
 
+    let demoRezimas = false;
 
+let pradinesBusenos = [];
+
+for (let i = 0; i < igudziai.length; i++) {
+    pradinesBusenos[i] = igudziai[i].busena;
+}
     // ========================================
     // 1 FUNKCIJA: ĮGŪDŽIŲ KORTELIŲ ATVAIZDAVIMAS
     // ========================================
@@ -153,7 +159,7 @@ if (document.getElementById("kompetencijos")) {
             let pasirinkimas = kortele.querySelector("select");
 
             pasirinkimas.value = igudis.busena;
-
+            pasirinkimas.hidden = !demoRezimas;
 
             // Stebimas būsenos pakeitimas
 
@@ -161,8 +167,10 @@ if (document.getElementById("kompetencijos")) {
 
                 igudziai[i].busena = pasirinkimas.value;
 
-                rodytiIgudzius();
-                atnaujintiProgresa();
+    issaugotiDuomenis();
+
+    rodytiIgudzius();
+    atnaujintiProgresa();
 
             });
 
@@ -184,6 +192,59 @@ if (document.getElementById("kompetencijos")) {
             }
 
         }
+
+        function uzkrautiDuomenis() {
+
+    let duomenys = localStorage.getItem("kompetencijos");
+
+    if (duomenys !== null) {
+
+        igudziai = JSON.parse(duomenys);
+
+        demoRezimas = true;
+
+        document.getElementById("demo-mygtukas").textContent =
+            "Baigti demonstraciją";
+
+        document.getElementById("modulio-rezimas").textContent =
+            "Demonstracinis režimas – vietiniai duomenys";
+
+    }
+
+    function keistiRezima() {
+
+    demoRezimas = !demoRezimas;
+
+    if (demoRezimas === true) {
+
+        document.getElementById("demo-mygtukas").textContent =
+            "Baigti demonstraciją";
+
+        document.getElementById("modulio-rezimas").textContent =
+            "Demonstracinis režimas – vietiniai duomenys";
+
+        issaugotiDuomenis();
+
+    } else {
+
+        for (let i = 0; i < igudziai.length; i++) {
+            igudziai[i].busena = pradinesBusenos[i];
+        }
+
+        localStorage.removeItem("kompetencijos");
+
+        document.getElementById("demo-mygtukas").textContent =
+            "Išbandyti modulį";
+
+        document.getElementById("modulio-rezimas").textContent =
+            "Kompetencijų peržiūra";
+    }
+
+    rodytiIgudzius();
+    atnaujintiProgresa();
+
+}
+}
 
     }
 
