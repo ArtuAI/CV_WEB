@@ -1,9 +1,8 @@
-
-/* Nauji šriftai */
+/* =====================================================
+   TIPOGRAFIJA – ankstesnis laboratorinis darbas
+   ===================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Rajdhani:wght@400;500;600;700&display=swap');
 
-
-/* A. Pagrindinis svetainės šriftas */
 body {
     font-family: 'Rajdhani', sans-serif;
     font-size: 19px;
@@ -12,8 +11,6 @@ body {
     color: #e2e8f0;
 }
 
-
-/* B. Antraščių stiliai */
 h1, h2 {
     font-family: 'Bungee Shade', cursive;
     font-weight: 400;
@@ -21,15 +18,8 @@ h1, h2 {
     line-height: 1.5;
 }
 
-h1 {
-    font-size: 44px;
-    color: #38bdf8;
-}
-
-h2 {
-    font-size: 34px;
-    color: #ffffff;
-}
+h1 { font-size: 44px; color: #38bdf8; }
+h2 { font-size: 34px; color: #ffffff; }
 
 h3, h4, h5, h6 {
     font-family: 'Rajdhani', sans-serif;
@@ -37,32 +27,11 @@ h3, h4, h5, h6 {
     letter-spacing: 2px;
 }
 
-h3 {
-    font-size: 29px;
-    font-weight: 700;
-    color: #38bdf8;
-}
+h3 { font-size: 29px; font-weight: 700; color: #38bdf8; }
+h4 { font-size: 25px; font-weight: 700; color: #ffffff; }
+h5 { font-size: 21px; font-weight: 600; color: #7dd3fc; }
+h6 { font-size: 17px; font-weight: 600; color: #a1a1aa; }
 
-h4 {
-    font-size: 25px;
-    font-weight: 700;
-    color: #ffffff;
-}
-
-h5 {
-    font-size: 21px;
-    font-weight: 600;
-    color: #7dd3fc;
-}
-
-h6 {
-    font-size: 17px;
-    font-weight: 600;
-    color: #a1a1aa;
-}
-
-
-/* C. Pastraipų stilius */
 p {
     font-family: 'Rajdhani', sans-serif;
     font-size: 19px;
@@ -73,120 +42,70 @@ p {
     margin-bottom: 18px;
 }
 
-
-/* Papildomai: sąrašų tekstas */
 li {
     font-family: 'Rajdhani', sans-serif;
     font-size: 19px;
     font-weight: 500;
 }
 
-
-
-/* ===================================
-   A. MYGTUKŲ STILIUS
-=================================== */
-
-button,
-.btn {
+/* =====================================================
+   MYGTUKAI IR NUORODOS
+   ===================================================== */
+button, .btn {
     font-family: 'Rajdhani', sans-serif;
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-
     color: #38bdf8;
     background-color: transparent;
     border: 2px solid #38bdf8;
     border-radius: 6px;
-
     padding: 12px 28px;
     cursor: pointer;
-
     transition: all 0.3s ease;
 }
 
-
-/* Užvedus pelės žymeklį */
-button:hover,
-.btn:hover {
+button:hover, .btn:hover {
     background-color: #0284c7;
     border-color: #7dd3fc;
     color: #ffffff;
-
     box-shadow: 0 0 18px #0284c7;
     transform: translateY(-3px);
 }
 
-
-/* Paspaudus mygtuką */
-button:active,
-.btn:active {
+button:active, .btn:active {
     background-color: #075985;
     color: #ffffff;
-
     transform: scale(0.96);
     box-shadow: 0 0 5px #0284c7;
 }
-
-
-
-/* ===================================
-   B. NUORODŲ STILIUS
-=================================== */
 
 a:not(.btn) {
     font-family: 'Rajdhani', sans-serif;
     font-size: 18px;
     font-weight: 600;
-
     color: #38bdf8;
     text-decoration: none;
-
     border-bottom: 1px solid transparent;
     transition: all 0.3s ease;
 }
 
-
-/* Užvedus ant nuorodos */
 a:not(.btn):hover {
     color: #ffffff;
     border-bottom-color: #38bdf8;
     text-shadow: 0 0 8px #38bdf8;
 }
 
+a:not(.btn):active { color: #7dd3fc; }
 
-/* Paspaudus nuorodą */
-a:not(.btn):active {
-    color: #7dd3fc;
-}
+/* =====================================================
+   SEKCIJŲ TARPAI IR TURINIO BLOKAI
+   ===================================================== */
+#about { margin-bottom: 30px; padding: 70px 35px; }
+#resume { margin-bottom: 40px; padding: 80px 35px; }
+#portfolio { margin-bottom: 35px; padding: 75px 35px; }
 
-
-
-/* =====================================
-   A. SEKCIJŲ TARPŲ KEITIMAS
-===================================== */
-
-/* Apie mane */
-#about {
-    margin-bottom: 30px;
-    padding: 70px 35px;
-}
-
-/* Patirtis */
-#resume {
-    margin-bottom: 40px;
-    padding: 80px 35px;
-}
-
-/* Atlikti darbai */
-#portfolio {
-    margin-bottom: 35px;
-    padding: 75px 35px;
-}
-
-
-/* Tarpai tarp sekcijų antraščių ir turinio */
 #about .section-title,
 #resume .section-title,
 #portfolio .section-title {
@@ -194,95 +113,57 @@ a:not(.btn):active {
     padding-bottom: 20px;
 }
 
-
-
-/* =====================================
-   B. TURINIO BLOKŲ DIZAINAS
-===================================== */
-
-/* APIE MANE */
 #about .content {
     background-color: #1b2635;
     padding: 30px;
     margin-top: 20px;
-
     border: 1px solid #38bdf8;
     border-radius: 16px;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
 }
 
-
-/* PATIRTIS */
 #resume .resume-item {
     background-color: #1b2635;
     padding: 25px;
     margin-bottom: 25px;
-
     border: 1px solid #334155;
     border-left: 4px solid #38bdf8;
     border-radius: 12px;
-
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
 }
 
-
-/* ATLIKTI DARBAI */
 #portfolio .portfolio-item {
     background-color: #1b2635;
     padding: 15px;
     margin-bottom: 25px;
-
     border: 1px solid #334155;
     border-radius: 15px;
-
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
+#portfolio .portfolio-item img { border-radius: 10px; }
 
-/* Paveikslėlių kampai */
-#portfolio .portfolio-item img {
-    border-radius: 10px;
+#resume .resume-item, #portfolio .portfolio-item {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-
-
-/* Kortelių animacijos */
-#resume .resume-item,
-#portfolio .portfolio-item {
-    transition: transform 0.3s ease,
-                box-shadow 0.3s ease;
-}
-
-/* Užvedus pelę */
-#resume .resume-item:hover,
-#portfolio .portfolio-item:hover {
+#resume .resume-item:hover, #portfolio .portfolio-item:hover {
     transform: translateY(-5px);
-
     box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
 }
 
-
-
-/* =====================================
-   5.1 NAVIGACIJOS JUOSTOS STILIUS
-===================================== */
-
-.custom-nav {
+/* =====================================================
+   NAVIGACIJOS IR ĮGŪDŽIŲ JUOSTOS
+   ===================================================== */
+/* Šablone navigacija jau turi id="navmenu". */
+#navmenu, .custom-nav {
     background: linear-gradient(135deg, #102238, #193b56);
     border: 1px solid #237ca5;
     border-radius: 15px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    padding: 15px 20px;
+    padding: 10px 14px;
 }
 
-
-
-/* =====================================
-   5.2 PROGRESO JUOSTŲ STILIUS
-===================================== */
-
-/* Juostos fonas */
 .skills .progress-bar-wrap {
     background-color: #263b50;
     height: 14px;
@@ -291,25 +172,17 @@ a:not(.btn):active {
     border: 1px solid #345876;
 }
 
-/* Užpildyta progreso juostos dalis */
 .skills .progress-bar {
-    background: linear-gradient(
-        90deg,
-        #0284c7,
-        #38bdf8,
-        #7dd3fc
-    );
-
+    background: linear-gradient(90deg, #0284c7, #38bdf8, #7dd3fc);
     height: 100%;
     border-radius: 20px;
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
-
     transition: width 0.8s ease;
 }
 
-
-/* NUMERUOTAS SĄRAŠAS */
-
+/* =====================================================
+   NUMERUOTAS, NENUMERUOTAS IR ĮDĖTINIS SĄRAŠAI
+   ===================================================== */
 .etapai {
     list-style: none;
     counter-reset: etapas;
@@ -317,23 +190,21 @@ a:not(.btn):active {
 }
 
 .etapai > li {
+    list-style: none;
     counter-increment: etapas;
     position: relative;
     padding-left: 50px;
     margin-bottom: 20px;
 }
 
-/* Numerių išvaizda */
 .etapai > li::before {
     content: counter(etapas);
     position: absolute;
     left: 0;
     top: 0;
-
     background-color: #0284c7;
     color: white;
     border-radius: 50%;
-
     width: 32px;
     height: 32px;
     line-height: 32px;
@@ -341,30 +212,21 @@ a:not(.btn):active {
     font-weight: bold;
 }
 
-
-/* NENUMERUOTAS SĄRAŠAS */
-
-.technologijos {
-    list-style: none;
-    padding-left: 0;
-}
+.technologijos { list-style: none; padding-left: 0; }
 
 .technologijos > li {
+    list-style: none;
     position: relative;
     padding-left: 30px;
     margin-bottom: 15px;
 }
 
-/* Nauji žymekliai */
 .technologijos > li::before {
     content: "➤";
     position: absolute;
     left: 0;
     color: #38bdf8;
 }
-
-
-/* ĮDĖTINIS SĄRAŠAS */
 
 .vidinis-sarasas {
     list-style: none;
@@ -373,15 +235,14 @@ a:not(.btn):active {
 }
 
 .vidinis-sarasas > li {
+    list-style: none;
     position: relative;
     padding-left: 25px;
     margin-bottom: 8px;
-
     color: #94a3b8;
     font-size: 15px;
 }
 
-/* Kitokie vidinio sąrašo žymekliai */
 .vidinis-sarasas > li::before {
     content: "–";
     position: absolute;
@@ -389,76 +250,49 @@ a:not(.btn):active {
     color: #7dd3fc;
 }
 
-
-
-/* LENTELĖS STILIUS */
-
-.paslaugu-lentele {
+/* =====================================================
+   PASLAUGŲ LENTELĖ
+   ===================================================== */
+table.paslaugu-lentele {
     width: 100%;
     border-collapse: collapse;
     border: 1px solid #334155;
 }
 
-/* Vienodi tarpai ir lygiavimas */
-.paslaugu-lentele th,
-.paslaugu-lentele td {
+.paslaugu-lentele th, .paslaugu-lentele td {
     padding: 15px;
     text-align: center;
+    vertical-align: middle;
     border: 1px solid #334155;
+    color: #f1f5f9;
 }
 
-/* Antraštinė eilutė */
-.paslaugu-lentele thead {
+.paslaugu-lentele thead th {
     background-color: #0369a1;
     color: white;
 }
 
-/* Zebra stilius */
-.paslaugu-lentele tbody tr:nth-child(odd) {
-    background-color: #afb2b6;
-}
+/* Spalvinami langeliai, kad eilutės fono neuždengtų šablono td fonas. */
+.paslaugu-lentele tbody tr:nth-child(odd) td { background-color: #172536; }
+.paslaugu-lentele tbody tr:nth-child(even) td { background-color: #24364a; }
+.paslaugu-lentele tbody tr td { transition: background-color 0.3s; }
+.paslaugu-lentele tbody tr:hover td { background-color: #075985; }
 
-.paslaugu-lentele tbody tr:nth-child(even) {
-    background-color: #29161d;
-}
-
-/* Užvedus pelę ant eilutės */
-.paslaugu-lentele tbody tr:hover {
-    background-color: #501199;
-    transition: 0.3s;
-}
-
-====================================
-   1. ANIMACIJOS IR EFEKTAI 
-/* 1.1. Socialinių tinklų ikonėlių animacija */
-
-.social-links a i {
+/* =====================================================
+   10 LAB. CSS ANIMACIJOS
+   ===================================================== */
+.social-links a i, .header-social-links a i {
     display: inline-block;
     animation: ikonuJudejimas 3s infinite;
 }
 
+/* Keturios būsenos, dvi keičiamos CSS savybės. */
 @keyframes ikonuJudejimas {
-    0% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
-
-    30% {
-        transform: translateY(-9px) scale(1.15);
-        opacity: 0.7;
-    }
-
-    60% {
-        transform: translateY(4px) scale(0.9);
-        opacity: 0.85;
-    }
-
-    100% {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-    }
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    30% { transform: translateY(-9px) scale(1.15); opacity: 0.7; }
+    60% { transform: translateY(4px) scale(0.9); opacity: 0.85; }
+    100% { transform: translateY(0) scale(1); opacity: 1; }
 }
-/* 1.2. Paslaugų ikonėlių animacija */
 
 .service-icon i {
     display: inline-block;
@@ -466,239 +300,115 @@ a:not(.btn):active {
 }
 
 @keyframes ikonuPulsavimas {
-    0% {
-        transform: scale(1);
-        color: #38bdf8;
-    }
-
-    50% {
-        transform: scale(1.2);
-        color: white;
-    }
-
-    100% {
-        transform: scale(1);
-        color: #38bdf8;
-    }
+    0%, 100% { transform: scale(1); color: #38bdf8; }
+    50% { transform: scale(1.2); color: white; }
 }
-/* 2. Krovimo indikatorius */
 
+/* Dekoratyvinis krovimo indikatorius. */
 .loading-spinner {
     width: 40px;
     height: 40px;
-
     border: 5px solid #334155;
-    border-top: 5px solid #38bdf8;
+    border-top-color: #38bdf8;
     border-radius: 50%;
-
     margin: 20px auto;
-
     animation: krovimas 1s linear infinite;
 }
 
 @keyframes krovimas {
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
-/* 3. Dekoratyviniai antraščių pseudo-elementai */
 
-.section-title h2::before,
-.section-title h2::after {
+/* Antraščių pseudo-elementai. */
+.section-title h2::before, .section-title h2::after {
     content: "";
     display: inline-block;
-
     position: static;
-
     width: 35px;
     height: 3px;
-
     background-color: #38bdf8;
     border-radius: 3px;
-
     margin: 0 12px;
     vertical-align: middle;
-
     animation: linijuAnimacija 2s infinite;
 }
 
 @keyframes linijuAnimacija {
-    0% {
-        transform: scaleX(0.5);
-        opacity: 0.4;
-    }
-
-    50% {
-        transform: scaleX(1);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scaleX(0.5);
-        opacity: 0.4;
-    }
-}
-/* 4. Sumažinto judėjimo palaikymas */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .social-links a i,
-    .service-icon i,
-    .loading-spinner,
-    .section-title h2::before,
-    .section-title h2::after {
-        animation: none;
-    }
-
+    0%, 100% { transform: scaleX(0.5); opacity: 0.4; }
+    50% { transform: scaleX(1); opacity: 1; }
 }
 
-
-/* Animuotas paslaugų skilties fonas */
-
+/* Animuotas gradientinis fonas. */
 #services {
-    background: linear-gradient(
-        135deg,
-        #101820,
-        #173e60,
-        #30204d,
-        #101820
-    );
-
+    background: linear-gradient(135deg, #101820, #173e60, #30204d, #101820);
     background-size: 400% 400%;
     animation: gradientoJudejimas 8s ease infinite;
 }
 
 @keyframes gradientoJudejimas {
-
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
 }
 
-
-/* Animuotos figūros skiltyje "Apie" */
-
+/* Dvi animuotos CSS figūros „Apie“ skiltyje. */
 #about {
     position: relative;
     overflow: hidden;
     isolation: isolate;
 }
 
-
-/* 1 figūra – apskritimas */
-
 #about::before {
     content: "";
     position: absolute;
-
     width: 120px;
     height: 120px;
-
     border: 3px solid #38bdf8;
     border-radius: 50%;
-
     top: 20%;
     left: 3%;
-
     opacity: 0.3;
     z-index: -1;
     pointer-events: none;
-
     animation: apskritimoJudejimas 5s ease-in-out infinite;
 }
 
-
-/* Apskritimo judėjimas ir didėjimas */
-
 @keyframes apskritimoJudejimas {
-
-    0% {
-        transform: translateY(0) scale(1);
-    }
-
-    50% {
-        transform: translateY(-30px) scale(1.2);
-    }
-
-    100% {
-        transform: translateY(0) scale(1);
-    }
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.2); }
 }
-
-
-/* 2 figūra – trikampis */
 
 #about::after {
     content: "";
     position: absolute;
-
     width: 100px;
     height: 100px;
-
     background-color: #578fbd;
-
     clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
-
     bottom: 10%;
     right: 3%;
-
     opacity: 0.3;
     z-index: -1;
     pointer-events: none;
-
     animation: trikampioSukimasis 9s linear infinite;
 }
 
-
-/* Trikampio sukimosi animacija */
-
 @keyframes trikampioSukimasis {
-
-    0% {
-        transform: rotate(0deg);
-    }
-
-    100% {
-        transform: rotate(360deg);
-    }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-
-    #services,
-    #about::before,
-    #about::after {
-        animation: none;
-    }
-
-}
-
-==============
-
-/* Kontaktų forma */
-
+/* =====================================================
+   11 LAB. KONTAKTŲ FORMA
+   ===================================================== */
 .kontaktu-forma {
     max-width: 700px;
     margin: 30px auto;
-    padding: 30px;
+    padding: 26px;
     background-color: #1b2635;
     border: 1px solid #38bdf8;
-    border-radius: 15px;
+    border-radius: 12px;
 }
-
-/* Laukų pavadinimai */
 
 .kontaktu-forma label {
     display: block;
@@ -708,34 +418,53 @@ a:not(.btn):active {
     font-weight: bold;
 }
 
-/* Duomenų įvedimo laukai */
-
-.kontaktu-forma input {
+.kontaktu-forma input:not([type="radio"]) {
     width: 100%;
     padding: 12px;
     box-sizing: border-box;
     background-color: #111827;
     color: white;
     border: 1px solid #475569;
-    border-radius: 8px;
+    border-radius: 6px;
     font-size: 16px;
 }
-
-/* Pasirinktas įvedimo laukas */
 
 .kontaktu-forma input:focus {
     border-color: #38bdf8;
     outline: 1px solid #38bdf8;
 }
 
-/* Vertinimo klausimų antraštė */
+.kontaktu-forma h3 { margin-top: 30px; margin-bottom: 15px; }
 
-.kontaktu-forma h3 {
-    margin-top: 30px;
-    margin-bottom: 15px;
+/* Papildomi stiliai, jei HTML naudojama dviejų laukų eilutė ir radio skalė. */
+.formos-eilute {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
-/* Siuntimo mygtukas */
+.vertinimo-skale {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 25px;
+}
+
+.kontaktu-forma .vertinimo-skale label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #111827;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    padding: 8px 2px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.kontaktu-forma input[type="radio"] { accent-color: #38bdf8; cursor: pointer; }
+.vertinimo-skale label:hover { background-color: #075985; }
+.vertinimo-skale label:has(input:checked) { background-color: #0369a1; border-color: #38bdf8; }
 
 #siusti {
     width: 100%;
@@ -744,19 +473,17 @@ a:not(.btn):active {
     background-color: #0284c7;
     color: white;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     cursor: pointer;
 }
 
-/* Neaktyvus mygtukas */
-
 #siusti:disabled {
     background-color: #475569;
-    color: #94a3b8;
+    color: #cbd5e1;
     cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
 }
-
-/* Rezultatų atvaizdavimas */
 
 #rezultatai {
     max-width: 700px;
@@ -765,179 +492,304 @@ a:not(.btn):active {
     font-size: 18px;
     line-height: 1.8;
     white-space: pre-line;
+    overflow-wrap: anywhere;
 }
 
-/* Apskaičiuotas vidurkis */
+#vidurkis { text-align: center; font-size: 24px; font-weight: bold; color: #38bdf8; }
 
-#vidurkis {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    color: #38bdf8;
-}
-
-/* =====================================
-   12 LAB. KOMPETENCIJŲ PAŽANGOS MODULIS
-===================================== */
-
+/* =====================================================
+   12 LAB. KOMPETENCIJŲ PAŽANGA – VERSLO DIZAINAS
+   ===================================================== */
+/* Tik šiam moduliui taikoma santūri tipografija ir paletė. */
 #kompetencijos {
-    padding: 60px 20px;
+    padding: 64px 20px;
     scroll-margin-top: 100px;
+    background: #171c23;
+    color: #e5e9ef;
+    font-family: system-ui, 'Segoe UI', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
 }
 
-
-/* Vartotojo informacijos blokas */
-
-.zaidejo-info {
-    background-color: #202c3b;
-    border: 1px solid #38bdf8;
-    border-radius: 15px;
-    padding: 30px;
-    margin-bottom: 30px;
-    text-align: center;
+#kompetencijos *, #kompetencijos *::before, #kompetencijos *::after {
+    box-sizing: border-box;
 }
 
-
-/* Vartotojo personažas */
-
-#avataras {
-    width: 130px;
-    height: 130px;
-    object-fit: contain;
-    margin-bottom: 20px;
+#kompetencijos h2, #kompetencijos h3, #kompetencijos h4, #kompetencijos p {
+    font-family: inherit;
+    text-transform: none;
+    letter-spacing: 0;
+    line-height: 1.45;
+    color: #e5e9ef;
 }
 
-#xp {
-    color: #38bdf8;
-    font-size: 40px;
-    font-weight: bold;
-}
+#kompetencijos p { font-size: 14px; font-weight: 400; color: #aab6c4; margin: 0; }
 
-
-/* XP progreso juosta */
-
-.xp-juosta {
+/* Vienodas plotis, net kai valdymas ir pasiekimai yra už .container ribų. */
+#kompetencijos > .container,
+#kompetencijos > .modulio-valdymas,
+#kompetencijos > .pasiekimu-antraste,
+#kompetencijos > .pasiekimai {
     width: 100%;
-    height: 20px;
-    background-color: #111827;
-    border-radius: 15px;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#kompetencijos .section-title { text-align: left; padding-bottom: 20px; margin-bottom: 0; }
+#kompetencijos .section-title h2 { font-size: 30px; font-weight: 600; margin: 0 0 8px; padding: 0; }
+/* LD10 antraščių animacijos lieka kitose svetainės skiltyse. */
+#kompetencijos .section-title h2::before, #kompetencijos .section-title h2::after { content: none; animation: none; }
+
+/* Peržiūros ir demonstracijos valdymas. */
+#kompetencijos .modulio-valdymas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #343e4a;
+}
+
+#kompetencijos #modulio-rezimas { font-size: 13px; }
+
+#kompetencijos #demo-mygtukas {
+    font: 500 13px/1.5 system-ui, 'Segoe UI', Arial, sans-serif;
+    text-transform: none;
+    letter-spacing: 0;
+    background: #232d38;
+    color: #d7e7fa;
+    border: 1px solid #52677e;
+    border-radius: 6px;
+    padding: 9px 15px;
+    box-shadow: none;
+    transform: none;
+    transition: background-color 0.2s;
+}
+
+#kompetencijos #demo-mygtukas:hover { background-color: #33475b; }
+#kompetencijos #demo-mygtukas:active { background-color: #29394b; }
+#kompetencijos #demo-mygtukas[aria-pressed="true"] { background-color: #34495e; }
+
+/* Kompaktiška lygio ir XP suvestinė be dekoratyvių žaidimo efektų. */
+#kompetencijos .zaidejo-info {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    grid-template-areas:
+        "avatar rangas xp"
+        "avatar lygis xp"
+        "tekstas tekstas tekstas"
+        "juosta juosta juosta";
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 6px;
+    background-color: #202630;
+    border: 1px solid #343e4a;
+    border-radius: 8px;
+    padding: 24px;
+    margin-bottom: 20px;
+    text-align: left;
+    box-shadow: none;
+}
+
+#kompetencijos #avataras {
+    grid-area: avatar;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #2a3440;
+    margin: 0;
+}
+
+#kompetencijos #rangas { grid-area: rangas; font-size: 22px; font-weight: 600; margin: 0; align-self: end; }
+#kompetencijos .zaidejo-info > p:not(#progreso-tekstas) { grid-area: lygis; align-self: start; }
+#kompetencijos .zaidejo-info > h2 { grid-area: xp; margin: 0; font-size: 16px; font-weight: 500; color: #aab6c4; white-space: nowrap; }
+#kompetencijos #xp { color: #b0cdeb; font-size: 34px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#kompetencijos #progreso-tekstas { grid-area: tekstas; margin-top: 12px; font-size: 13px; }
+
+#kompetencijos .xp-juosta {
+    grid-area: juosta;
+    width: 100%;
+    height: 8px;
+    background: #353f4c;
+    border-radius: 4px;
     overflow: hidden;
 }
 
-#xp-uzpildymas {
-    width: 0%;
+#kompetencijos #xp-uzpildymas {
+    width: 0;
     height: 100%;
-    background: linear-gradient(90deg, #0284c7, #7dd3fc);
-    border-radius: 15px;
-    transition: width 0.4s;
+    background: #82a7ce;
+    border-radius: 4px;
+    transition: width 0.3s ease;
 }
 
-
-/* Įgūdžių statistika */
-
-.igudziu-statistika {
+/* Statistika. */
+#kompetencijos .igudziu-statistika {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 26px;
 }
 
-.igudziu-statistika div {
-    background-color: #202c3b;
-    border-radius: 12px;
-    border: 1px solid #475569;
-    padding: 20px;
-    text-align: center;
+#kompetencijos .igudziu-statistika > div {
+    background-color: #202630;
+    border: 1px solid #343e4a;
+    border-radius: 8px;
+    padding: 16px 18px;
+    text-align: left;
 }
 
-.igudziu-statistika h3 {
-    color: #38bdf8;
+#kompetencijos .igudziu-statistika h3 {
+    font-size: 27px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    font-variant-numeric: tabular-nums;
 }
 
-
-/* Kanban lentos išdėstymas */
-
-.kanban-lenta {
+/* Kanban: neutralūs stulpeliai ir nedidelės kortelės. */
+#kompetencijos .kanban-lenta {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 14px;
 }
 
-
-/* Kanban lentos stulpeliai */
-
-.kanban-stulpelis {
-    background-color: #182330;
-    border: 1px solid #475569;
-    border-radius: 12px;
-    padding: 20px;
-    min-height: 300px;
+#kompetencijos .kanban-stulpelis {
+    min-width: 0;
+    min-height: 240px;
+    background: #1c232c;
+    border: 1px solid #343e4a;
+    border-radius: 8px;
+    padding: 14px;
 }
 
-.kanban-stulpelis h3 {
-    text-align: center;
-    font-size: 22px;
-    margin-bottom: 25px;
+#kompetencijos .kanban-stulpelis:nth-child(1) { border-top: 3px solid #7d8997; }
+#kompetencijos .kanban-stulpelis:nth-child(2) { border-top: 3px solid #82a7ce; }
+#kompetencijos .kanban-stulpelis:nth-child(3) { border-top: 3px solid #82a89a; }
+
+#kompetencijos .kanban-stulpelis > h3 {
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    margin: 0 0 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #343e4a;
 }
 
-
-/* Skirtingos kategorijų spalvos */
-
-.kanban-stulpelis:nth-child(1) {
-    border-top: 4px solid #94a3b8;
-}
-
-.kanban-stulpelis:nth-child(2) {
-    border-top: 4px solid #38bdf8;
-}
-
-.kanban-stulpelis:nth-child(3) {
-    border-top: 4px solid #4ade80;
-}
-
-
-/* Dinamiškai sukurtos įgūdžių kortelės */
-
-.igudzio-kortele {
-    background-color: #263445;
-    border: 1px solid #475569;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 15px;
-}
-
-.igudzio-kortele h4 {
-    font-size: 20px;
-    color: white;
-}
-
-.igudzio-kortele p {
-    color: #7dd3fc;
-    font-weight: bold;
-}
-
-
-/* Būsenos pasirinkimas */
-
-.igudzio-kortele select {
-    width: 100%;
-    padding: 10px;
-    background-color: #111827;
-    color: white;
-    border: 1px solid #38bdf8;
+#kompetencijos .igudzio-kortele {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 10px;
+    background-color: #252e39;
+    border: 1px solid #394553;
     border-radius: 6px;
+    padding: 13px;
+    margin-bottom: 9px;
+}
+
+#kompetencijos .igudzio-kortele h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e5e9ef;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+#kompetencijos .igudzio-kortele p { font-size: 12px; color: #aac3df; white-space: nowrap; }
+
+#kompetencijos .igudzio-kortele select {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    font: 400 13px/1.5 system-ui, 'Segoe UI', Arial, sans-serif;
+    color: #e5e9ef;
+    background-color: #1c232c;
+    border: 1px solid #526173;
+    border-radius: 5px;
     cursor: pointer;
 }
 
+#kompetencijos .igudzio-kortele select[hidden] { display: none; }
+#kompetencijos #demo-mygtukas:focus-visible,
+#kompetencijos .igudzio-kortele select:focus-visible { outline: 2px solid #b0cdeb; outline-offset: 3px; }
 
-/* Pritaikymas mažiems ekranams */
+/* Papildoma užduotis – pasiekimų sistema. */
+#kompetencijos .pasiekimu-antraste {
+    margin-top: 32px;
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 600;
+}
 
+#kompetencijos .pasiekimai {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+#kompetencijos .pasiekimas {
+    background: #202630;
+    border: 1px solid #343e4a;
+    border-radius: 8px;
+    padding: 16px;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+#kompetencijos .pasiekimas i { color: #8d99a7; font-size: 20px; }
+#kompetencijos .pasiekimas h4 { font-size: 15px; font-weight: 600; margin: 8px 0 4px; }
+#kompetencijos .pasiekimas p { font-size: 13px; }
+#kompetencijos .pasiekimo-busena { display: block; margin-top: 12px; font-size: 12px; color: #aab6c4; }
+
+#kompetencijos .pasiekimas.atrakinta { background: #24332f; border-color: #607f73; }
+#kompetencijos .pasiekimas.atrakinta i, #kompetencijos .pasiekimas.atrakinta .pasiekimo-busena { color: #a7cfbe; }
+#kompetencijos .pasiekimas.atrakinta .pasiekimo-busena { font-weight: 600; }
+
+/* =====================================================
+   PRITAIKYMAS MAŽIEMS EKRANAMS IR SUMAŽINTAM JUDĖJIMUI
+   ===================================================== */
 @media (max-width: 768px) {
-    .kanban-lenta {
-        grid-template-columns: 1fr;
-    }
+    #about, #resume, #portfolio { padding-left: 16px; padding-right: 16px; }
+    #kompetencijos { padding: 40px 16px; }
+    #kompetencijos .kanban-lenta, #kompetencijos .pasiekimai { grid-template-columns: 1fr; }
+    #kompetencijos .kanban-stulpelis { min-height: 0; }
+}
 
-    .igudziu-statistika {
-        grid-template-columns: 1fr;
+@media (max-width: 576px) {
+    h1 { font-size: 32px; }
+    h2 { font-size: 26px; }
+    .kontaktu-forma { padding: 16px; }
+    .formos-eilute { grid-template-columns: 1fr; }
+    .vertinimo-skale { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    #kompetencijos .section-title h2 { font-size: 25px; }
+    #kompetencijos .zaidejo-info {
+        grid-template-columns: 56px minmax(0, 1fr);
+        grid-template-areas: "avatar rangas" "avatar lygis" "xp xp" "tekstas tekstas" "juosta juosta";
+        padding: 16px;
+        column-gap: 12px;
     }
+    #kompetencijos #avataras { width: 56px; height: 56px; }
+    #kompetencijos #xp { font-size: 30px; }
+    #kompetencijos .igudziu-statistika { gap: 6px; }
+    #kompetencijos .igudziu-statistika > div { padding: 10px 8px; }
+    #kompetencijos .igudziu-statistika h3 { font-size: 22px; }
+    #kompetencijos .igudziu-statistika p { font-size: 12px; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .social-links a i, .header-social-links a i, .service-icon i, .loading-spinner,
+    .section-title h2::before, .section-title h2::after,
+    #services, #about::before, #about::after { animation: none; }
+    #kompetencijos #xp-uzpildymas, #kompetencijos .pasiekimas,
+    #kompetencijos #demo-mygtukas { transition: none; }
+    #resume .resume-item:hover, #portfolio .portfolio-item:hover,
+    button:hover, button:active, .btn:hover, .btn:active { transform: none; }
 }
