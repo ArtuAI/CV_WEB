@@ -1,61 +1,314 @@
+
 // =====================================================
-// 11 LAB. KONTAKTŲ FORMA
+// 11 LAB. KONTAKTŲ FORMA IR VALIDACIJA
 // =====================================================
 
-// Kontaktų formos kodas vykdomas tik puslapyje, kuriame ji yra.
 if (document.getElementById("kontaktuForma")) {
+
     let forma = document.getElementById("kontaktuForma");
     let mygtukas = document.getElementById("siusti");
+    let isvalymoMygtukas = document.getElementById("isvalyti");
+    let telefonas = document.getElementById("telefonas");
+
+    let laukai = forma.querySelectorAll("input[required]");
+
+    let paliesti = {};
+
+
+    // =================================================
+    // 1. KLAIDŲ PRANEŠIMŲ SUKŪRIMAS
+    // =================================================
+
+    for (let i = 0; i < laukai.length; i++) {
+
+        let klaida = document.createElement("div");
+
+        klaida.id = laukai[i].id + "-klaida";
+        klaida.className = "lauko-klaida";
+        klaida.setAttribute("aria-live", "polite");
+        klaida.hidden = true;
+
+        laukai[i].insertAdjacentElement("afterend", klaida);
+
+        laukai[i].setAttribute("aria-describedby", klaida.id);
+    }
+
+
+    // =================================================
+    // 2. ATSKIRO LAUKO VALIDACIJA
+    // =================================================
+
+    function tikrintiLauka(laukas) {
+
+        let reiksme = laukas.value;
+        let klaida = "";
+
+
+        // Tikrinama, ar įvestas tinkamas skaičius
+
+        if (laukas.validity.badInput) {
+
+            klaida = "Įveskite tinkamą skaičių.";
+
+        }
+
+        // Tikrinama, ar laukas nėra tuščias
+
+        else if (reiksme.trim() === "") {
+
+            klaida = "Šis laukas yra privalomas.";
+
+        }
+
+        // Vardo ir pavardės validacija
+
+        else if (laukas.id === "vardas" ||
+                 laukas.id === "pavarde") {
+
+            if (!/^\p{L}+$/u.test(reiksme)) {
+
+                klaida = "Galima įvesti tik raides.";
+
+            }
+
+        }
+
+        // El. pašto validacija
+
+        else if (laukas.id === "email") {
+
+            let emailFormatas = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailFormatas.test(reiksme) ||
+                laukas.validity.typeMismatch) {
+
+                klaida = "Neteisingas el. pašto formatas.";
+
+            }
+
+        }
+
+        // Telefono numerio validacija
+
+        else if (laukas.id === "telefonas") {
+
+            let telefonoFormatas = /^\+370 6\d{2} \d{5}$/;
+
+            if (!telefonoFormatas.test(reiksme)) {
+
+                klaida = "Įveskite 8 skaitmenis, pradedant 6.";
+
+            }
+
+        }
+
+        // Vertinimo klausimų validacija
+
+        else if (laukas.type === "number") {
+
+            let skaicius = Number(reiksme);
+
+            if (!Number.isInteger(skaicius) ||
+                skaicius < 1 || skaicius > 10) {
+
+                klaida = "Įveskite sveikąjį skaičių nuo 1 iki 10.";
+
+            }
+
+        }
+
+        return klaida;
+    }
+
+
+    // =================================================
+    // 3. KLAIDOS PRANEŠIMO ATVAIZDAVIMAS
+    // =================================================
+
+    function rodytiKlaida(laukas, klaida) {
+
+        let pranesimas = document.getElementById(
+            laukas.id + "-klaida"
+        );
+
+        if (klaida !== "" && paliesti[laukas.id]) {
+
+            laukas.classList.add("klaidingas");
+            laukas.setAttribute("aria-invalid", "true");
+
+            pranesimas.textContent = klaida;
+            pranesimas.hidden = false;
+
+        } else {
+
+            laukas.classList.remove("klaidingas");
+            laukas.removeAttribute("aria-invalid");
+
+            pranesimas.textContent = "";
+            pranesimas.hidden = true;
+
+        }
+
+    }
+
+
+    // =================================================
+    // 4. VISOS FORMOS VALIDACIJA
+    // =================================================
 
     function tikrintiForma() {
-        let laukai = forma.querySelectorAll("input[required]:not([type='radio'])");
-        let uzpildyta = true;
+
+        let tinkama = true;
 
         for (let i = 0; i < laukai.length; i++) {
-            if (laukai[i].value.trim() === "") {
-                uzpildyta = false;
+
+            let klaida = tikrintiLauka(laukai[i]);
+
+            rodytiKlaida(laukai[i], klaida);
+
+            if (klaida !== "") {
+
+                tinkama = false;
+
             }
+
         }
 
-        mygtukas.disabled = !uzpildyta || !forma.checkValidity();
+        mygtukas.disabled = !tinkama;
+
+        return tinkama;
     }
 
-    // Tinka skaitiniams laukams ir radio mygtukams.
-    function gautiVertinima(id) {
-        let laukas = document.getElementById(id);
-        if (laukas && laukas.type !== "radio") {
-            return Number(laukas.value);
+
+    // =================================================
+    // 5. TELEFONO NUMERIO FORMATAVIMAS
+    // =================================================
+
+    function formatuotiTelefona() {
+
+        // Pašalinami visi simboliai, išskyrus skaitmenis
+
+        let numeris = telefonas.value.replace(/\D/g, "");
+
+
+        // Pašalinamas jau esantis šalies kodas
+
+        if (numeris.startsWith("370")) {
+
+            numeris = numeris.slice(3);
+
         }
-        let pasirinktas = forma.querySelector('input[name="' + id + '"]:checked');
-        return pasirinktas ? Number(pasirinktas.value) : 0;
+
+
+        // Paliekami ne daugiau kaip 8 skaitmenys
+
+        numeris = numeris.slice(0, 8);
+
+
+        // Automatiškai suformuojamas telefono numeris
+
+        if (numeris.length === 0) {
+
+            telefonas.value = "";
+
+        } else if (numeris.length <= 3) {
+
+            telefonas.value = "+370 " + numeris;
+
+        } else {
+
+            telefonas.value = "+370 " +
+                numeris.slice(0, 3) + " " +
+                numeris.slice(3);
+
+        }
+
     }
 
-    forma.addEventListener("input", tikrintiForma);
-    forma.addEventListener("change", tikrintiForma);
-    tikrintiForma();
+
+    // =================================================
+    // 6. VALIDACIJA REALIU LAIKU
+    // =================================================
+
+    for (let i = 0; i < laukai.length; i++) {
+
+        laukai[i].addEventListener("input", function () {
+
+            paliesti[this.id] = true;
+
+            if (this.id === "telefonas") {
+
+                formatuotiTelefona();
+
+            }
+
+            tikrintiForma();
+
+        });
+
+
+        // Patikrinama ir vartotojui palikus lauką
+
+        laukai[i].addEventListener("blur", function () {
+
+            paliesti[this.id] = true;
+
+            tikrintiForma();
+
+        });
+
+    }
+
+
+    // =================================================
+    // 7. FORMOS DUOMENŲ APDOROJIMAS
+    // =================================================
 
     forma.addEventListener("submit", function (event) {
-        event.preventDefault();
-        tikrintiForma();
 
-        if (mygtukas.disabled) {
+        event.preventDefault();
+
+        if (!tikrintiForma()) {
+
             return;
+
         }
 
+
+        // Sukuriamas duomenų objektas
+
         let duomenys = {
-            vardas: document.getElementById("vardas").value.trim(),
-            pavarde: document.getElementById("pavarde").value.trim(),
-            email: document.getElementById("email").value.trim(),
-            telefonas: document.getElementById("telefonas").value.trim(),
-            adresas: document.getElementById("adresas").value.trim(),
-            klausimas1: gautiVertinima("klausimas1"),
-            klausimas2: gautiVertinima("klausimas2"),
-            klausimas3: gautiVertinima("klausimas3")
+
+            vardas: document.getElementById("vardas").value,
+            pavarde: document.getElementById("pavarde").value,
+            email: document.getElementById("email").value,
+            telefonas: telefonas.value,
+            adresas: document.getElementById("adresas").value,
+
+            klausimas1: Number(
+                document.getElementById("klausimas1").value
+            ),
+
+            klausimas2: Number(
+                document.getElementById("klausimas2").value
+            ),
+
+            klausimas3: Number(
+                document.getElementById("klausimas3").value
+            )
+
         };
+
+
+        // Duomenų išvedimas konsolėje
 
         console.log(duomenys);
 
+
+        // Duomenų atvaizdavimas puslapyje
+
         document.getElementById("rezultatai").textContent =
+
             "Vardas: " + duomenys.vardas + "\n" +
             "Pavardė: " + duomenys.pavarde + "\n" +
             "El. paštas: " + duomenys.email + "\n" +
@@ -65,13 +318,66 @@ if (document.getElementById("kontaktuForma")) {
             "2 klausimas: " + duomenys.klausimas2 + "\n" +
             "3 klausimas: " + duomenys.klausimas3;
 
-        let vidurkis = (duomenys.klausimas1 + duomenys.klausimas2 +
-            duomenys.klausimas3) / 3;
+
+        // Vertinimų vidurkis
+
+        let vidurkis = (
+
+            duomenys.klausimas1 +
+            duomenys.klausimas2 +
+            duomenys.klausimas3
+
+        ) / 3;
+
 
         document.getElementById("vidurkis").textContent =
-            duomenys.vardas + " " + duomenys.pavarde + ": " + vidurkis.toFixed(2);
+
+            duomenys.vardas + " " +
+            duomenys.pavarde + ": " +
+            vidurkis.toFixed(2);
+
     });
+
+
+    // =================================================
+    // 8. FORMOS IŠVALYMAS
+    // =================================================
+
+    function isvalytiForma() {
+
+        // Išvalomi visi formos laukai
+
+        forma.reset();
+
+
+        // Atkuriama pradinė validacijos būsena
+
+        paliesti = {};
+
+
+        // Išvalomi atvaizduoti duomenys
+
+        document.getElementById("rezultatai").textContent = "";
+
+        document.getElementById("vidurkis").textContent = "";
+
+
+        // Pašalinamos klaidos ir išjungiamas mygtukas
+
+        tikrintiForma();
+
+    }
+
+
+    isvalymoMygtukas.addEventListener("click", isvalytiForma);
+
+
+    // Pradinė formos būsena
+
+    tikrintiForma();
+
 }
+
 
 // =====================================================
 // 12 LAB. KOMPETENCIJŲ PAŽANGOS MODULIS

@@ -54,6 +54,7 @@
           <li><a href="resume.html">Resume</a></li>
           <li><a href="services.html">Services</a></li>
           <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="index.html#kompetencijos">Kompetencijos</a></li>
           <li><a href="contact.html" class="active">Contact</a></li>
         </ul>
         <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
@@ -128,8 +129,7 @@
               <p>Užpildykite kontaktų formą ir pateikite savo vertinimą apie dirbtinio intelekto paslaugas bei svetainėje pateiktą informaciją.</p>
 
               
-<form id="kontaktuForma" class="kontaktu-forma">
-
+<form id="kontaktuForma" class="kontaktu-forma" novalidate>
     <label for="vardas">Vardas:</label>
     <input type="text" id="vardas" required>
 
@@ -140,7 +140,13 @@
     <input type="email" id="email" required>
 
     <label for="telefonas">Telefono numeris:</label>
-    <input type="tel" id="telefonas" required>
+
+<input type="tel"
+       id="telefonas"
+       inputmode="numeric"
+       maxlength="14"
+       placeholder="+370 6xx xxxxx"
+       required>
 
     <label for="adresas">Adresas:</label>
     <input type="text" id="adresas" required>
@@ -162,15 +168,21 @@
     </label>
     <input type="number" id="klausimas3" min="1" max="10" required>
 
+    <div class="formos-mygtukai">
+
     <button type="submit" id="siusti" disabled>
         Siųsti
     </button>
 
+    <button type="button" id="isvalyti">
+        Išvalyti
+    </button>
+
+</div>
+
 </form>
 
 <div id="rezultatai"></div>
-
-<p id="vidurkis"></p>
 
 
             </div>
